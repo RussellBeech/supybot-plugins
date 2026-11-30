@@ -129,7 +129,7 @@ monsters.reverse()
 #               Network                 ChanName        BotName   
 gamelist = [    ["abandoned",           "#zw-idlerpg",  "IdleRPG"],  \
                 ["bsdforall",           "#idlerpg",     "IdleRPG"],  \
-                ["hellbox",             "#idlerpg",     "IdleRPG"],  \
+                ["hell-irc",            "#idlerpg",     "IdleRPG"],  \
                 ["irc-nerds",           "#idlerpg",     "IdleRPG"],  \
                 ["ircnow",              "#idlerpg",     "IdleRPG"],  \
                 ["twistednet",          "#idlerpg",     "IdleRPG"]   ]
