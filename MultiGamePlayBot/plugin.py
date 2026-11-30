@@ -68,7 +68,7 @@ except ImportError:
     _ = lambda x: x
 
 __module_name__ = "MultiGame IdleRPG Playbot Script"
-__module_version__ = "2.3"
+__module_version__ = "2.4"
 __module_description__ = "MultiGame IdleRPG Playbot Script"
 
 # build hardcoded monster/creep lists, reverse
@@ -126,11 +126,15 @@ monsters = [    ["Blue_Dragon",         7500],  \
 creeps.reverse()
 monsters.reverse()
 
-#               Network                 Website                                 ChanName        BotName         GameID 
-gamelist = [    ["abandoned",           "https://irpg.abandoned-irc.net",       "#zw-idlerpg",  "IdleRPG",      1],  \
-                ["irc-nerds",           "https://nerd-idlerpg.ddns.net",        "#idlerpg",     "IdleRPG",      2],  \
-                ["twistednet",          "https://idlerpg.twistednet.org",       "#idlerpg",     "idleRPG",      3]   ]
+#               Network                 ChanName        BotName   
+gamelist = [    ["abandoned",           "#zw-idlerpg",  "IdleRPG"],  \
+                ["bsdforall",           "#idlerpg",     "IdleRPG"],  \
+                ["hellbox",             "#idlerpg",     "IdleRPG"],  \
+                ["irc-nerds",           "#idlerpg",     "IdleRPG"],  \
+                ["ircnow",              "#idlerpg",     "IdleRPG"],  \
+                ["twistednet",          "#idlerpg",     "IdleRPG"]   ]
 
+website = "https://hellbox-oracle.ddns.net"
 website2 = "playerview.php"
 website3 = "/players.php"
 russweb = "http://russellb.x10.mx/"
@@ -171,13 +175,11 @@ expbuy = False
 autoconfig = 1 # 0 = off, 1 = on, 2 = remove config changes.
 slaysum = 1000 # minimum sum you start slaying without mana from
 loginsettingslist = True # True = on, False = off - Settings List at start
-disablemgplayerslistcommand = False # True = on, False = off - You can disable the mgplayerslist command if there are multiple of them when running single, multi and multimulti together
+disablemgplayerslistcommand = False # True = on, False = off - You can disable the mgplayerslist command if there are multiple of them when running single and multi together
 
 # declare stats as global
 channame = None
 botname = None
-website = None
-gameid = 0
 name = None
 pswd = None
 charcount = 0
@@ -252,7 +254,6 @@ pbcount = 0
 
 multigame = False
 multigamemulti = False
-multigamemultimulti = False
 
 fileprefix = "MultiGamePlayBotconfig.txt"
 path = conf.supybot.directories.data
@@ -278,9 +279,6 @@ filename3 = path.dirize(fileprefix3)
 fileprefix4 = "multigamemultiplayers.txt"
 path = conf.supybot.directories.data
 filename4 = path.dirize(fileprefix4)
-fileprefix5 = "multigamemultimultiplayers.txt"
-path = conf.supybot.directories.data
-filename5 = path.dirize(fileprefix5)
 
 for entry in configList:
         if(entry[0] == "autostartmode"):
@@ -748,7 +746,7 @@ class MultiGamePlayBot(callbacks.Plugin):
 
         for entry in gamelist:
                 if entry[0] in netname.lower():
-                        botname = entry[3]
+                        botname = entry[2]
         bottest = botname
         botentry = []
 
@@ -804,7 +802,6 @@ class MultiGamePlayBot(callbacks.Plugin):
         global pbcount
         global multigame
         global multigamemulti
-        global multigamemultimulti
 
         playbotcount = 0
         pbcount = 0
@@ -812,14 +809,12 @@ class MultiGamePlayBot(callbacks.Plugin):
         quakemultion = True
         multigameon = True
         multigamemultion = True
-        multigamemultimultion = True
         playbotsingleon = True
         playbotmultion = True
         quake = False
         quakemulti = False
         multigame = False
         multigamemulti = False
-        multigamemultimulti = False
         playbotsingle = False
         playbotmulti = False
         
@@ -839,10 +834,6 @@ class MultiGamePlayBot(callbacks.Plugin):
                 multigamemulticheck = conf.supybot.plugins.get("MultiGamePlayBotMulti")
         except:
                 multigamemultion = False
-        try:
-                multigamemultimulticheck = conf.supybot.plugins.get("MultiGamePlayBotMultiMulti")
-        except:
-                multigamemultimultion = False
         try:
                 playbotsinglecheck = conf.supybot.plugins.get("PlayBotSingle")
         except:
@@ -874,11 +865,6 @@ class MultiGamePlayBot(callbacks.Plugin):
                         playbotcount += 1
                         pbcount += 1
 
-        if multigamemultimultion is True:
-                multigamemultimulti = conf.supybot.plugins.MultiGamePlayBotMultiMulti()       
-                if multigamemultimulti is True:
-                        playbotcount += 1
-                        pbcount += 1
         if playbotsingleon is True:
                 playbotsingle = conf.supybot.plugins.PlayBotSingle()       
                 if playbotsingle is True:
@@ -907,8 +893,6 @@ class MultiGamePlayBot(callbacks.Plugin):
         global Owner
         global autostartmode
         global gamelist
-        global website
-        global gameid
 
         for entry in autoconfigList:
                 if(entry[0] == "name"):
@@ -949,10 +933,8 @@ class MultiGamePlayBot(callbacks.Plugin):
 
                 for entry in gamelist:
                         if entry[0] in netname.lower():
-                                website = entry[1]
-                                channame = entry[2]
-                                botname = entry[3]
-                                gameid = entry[4]
+                                channame = entry[1]
+                                botname = entry[2]
 
         irc = world.getIrc(netname)
         if charcount == 0:
@@ -986,9 +968,7 @@ class MultiGamePlayBot(callbacks.Plugin):
         global otherIrc
         global supynick
         global gamelist
-        global website
         global botname
-        global gameid
         global playerspagelist
         global webworks
         global webworks2
@@ -1010,10 +990,8 @@ class MultiGamePlayBot(callbacks.Plugin):
 
                 for entry in gamelist:
                         if entry[0] in netname.lower():
-                                website = entry[1]
-                                channame = entry[2]
-                                botname = entry[3]
-                                gameid = entry[4]
+                                channame = entry[1]
+                                botname = entry[2]
                                 netcheck = True
 
                 if netcheck is False:
@@ -1053,7 +1031,7 @@ class MultiGamePlayBot(callbacks.Plugin):
                                 charcount = 0
 
                 if charcount == 1:
-                        if pbcount >= 2:
+                        if pbcount == 2:
                                 multiplayerlist = self.multiread(irc)
                                 count = 0
                                 multiname = None
@@ -1064,29 +1042,21 @@ class MultiGamePlayBot(callbacks.Plugin):
                                 multinetname2 = None
                                 multinetname3 = None
                                 multinetname4 = None
-                                multigameid = 0
-                                multigameid2 = 0
-                                multigameid3 = 0
-                                multigameid4 = 0
                                 for entry in multiplayerlist:
                                         count += 1
                                         if count == 1:
                                                 multiname = entry[1]
                                                 multinetname = entry[3]
-                                                multigameid = entry[5]
                                         if count == 2:
                                                 multiname2 = entry[1]
                                                 multinetname2 = entry[3]
-                                                multigameid2 = entry[5]
                                         if count == 3:
                                                 multiname3 = entry[1]
                                                 multinetname3 = entry[3]
-                                                multigameid3 = entry[5]
                                         if count == 4:
                                                 multiname4 = entry[1]
                                                 multinetname4 = entry[3]
-                                                multigameid4 = entry[5]
-                                if((name == multiname and gameid == multigameid) or (name == multiname2 and gameid == multigameid2) or (name == multiname3 and gameid == multigameid3) or (name == multiname4 and gameid == multigameid4)):
+                                if(name == multiname or name == multiname2 or name == multiname3 or name == multiname4):
                                         irc.error("Character {0} is already logged in on MultiGamePlayBotMulti".format(name))
                                         charcount = 0
                                 if(netname == multinetname):
@@ -1100,54 +1070,6 @@ class MultiGamePlayBot(callbacks.Plugin):
                                         charcount = 0
                                 if(netname == multinetname4):
                                         irc.error("Character {0} is already logged in on MultiGamePlayBotMulti".format(multiname4))
-                                        charcount = 0
-                        if pbcount >= 2:
-                                multimultiplayerlist = self.multimultiread(irc)
-                                count = 0
-                                multimultiname = None
-                                multimultiname2 = None
-                                multimultiname3 = None
-                                multimultiname4 = None
-                                multimultinetname = None
-                                multimultinetname2 = None
-                                multimultinetname3 = None
-                                multimultinetname4 = None
-                                multimultigameid = 0
-                                multimultigameid2 = 0
-                                multimultigameid3 = 0
-                                multimultigameid4 = 0
-                                for entry in multimultiplayerlist:
-                                        count += 1
-                                        if count == 1:
-                                                multimultiname = entry[1]
-                                                multimultinetname = entry[3]
-                                                multimultigameid = entry[5]
-                                        if count == 2:
-                                                multimultiname2 = entry[1]
-                                                multimultinetname2 = entry[3]
-                                                multimultigameid2 = entry[5]
-                                        if count == 3:
-                                                multimultiname3 = entry[1]
-                                                multimultinetname3 = entry[3]
-                                                multimultigameid3 = entry[5]
-                                        if count == 4:
-                                                multimultiname4 = entry[1]
-                                                multimultinetname4 = entry[3]
-                                                multimultigameid4 = entry[5]
-                                if((name == multimultiname and gameid == multimultigameid) or (name == multimultiname2 and gameid == multimultigameid2) or (name == multimultiname3 and gameid == multimultigameid3) or (name == multimultiname4 and gameid == multimultigameid4)):
-                                        irc.error("Character {0} is already logged in on MultiGamePlayBotMultiMulti".format(name))
-                                        charcount = 0
-                                if(netname == multimultinetname):
-                                        irc.error("Character {0} is already logged in on MultiGamePlayBotMultiMulti".format(multimultiname))
-                                        charcount = 0
-                                if(netname == multimultinetname2):
-                                        irc.error("Character {0} is already logged in on MultiGamePlayBotMultiMulti".format(multimultiname2))
-                                        charcount = 0
-                                if(netname == multimultinetname3):
-                                        irc.error("Character {0} is already logged in on MultiGamePlayBotMultiMulti".format(multimultiname3))
-                                        charcount = 0
-                                if(netname == multimultinetname4):
-                                        irc.error("Character {0} is already logged in on MultiGamePlayBotMultiMulti".format(multimultiname4))
                                         charcount = 0
 
                 if charcount == 0:
@@ -1319,7 +1241,6 @@ class MultiGamePlayBot(callbacks.Plugin):
 
                 global multigame
                 global multigamemulti
-                global multigamemultimulti
 
                 self.playbotcheck(irc)
                
@@ -1386,69 +1307,13 @@ class MultiGamePlayBot(callbacks.Plugin):
                                         mgmultinetname4 = entry[3]
                         if mgmcheck is False:
                                 irc.reply("No Players Logged in on MultiGamePlayBotMulti", private=True)
-                                irc.reply(" ", private=True)
-                                irc.reply(" ", private=True)
                         if mgmcheck is True:
                                 irc.reply("MultiGame PlayBot Multi", private=True)
                                 irc.reply(" ", private=True)
                                 irc.reply("Player Character 1 - {0}.  Network {1}    Player Character 2 - {2}.  Network {3}".format(mgmultiname, mgmultinetname, mgmultiname2, mgmultinetname2), private=True)
                                 irc.reply("Player Character 3 - {0}.  Network {1}    Player Character 4 - {2}.  Network {3}".format(mgmultiname3, mgmultinetname3, mgmultiname4, mgmultinetname4), private=True)
-                                irc.reply(" ", private=True)
-                                irc.reply(" ", private=True)
-
-                if multigamemultimulti is True:
-                        mgfileprefix5 = "multigamemultimultiplayers.txt"
-                        path = conf.supybot.directories.data
-                        mgfilename5 = path.dirize(mgfileprefix5)
-                        mgmmcheck = False
-                        try:
-                                f = open(mgfilename5,"rb")
-                                playerListMM = pickle.load(f)
-                                f.close()
-                        except:
-                                playerListMM = []
-                        count = 0
-                        mgmultimultiname = None
-                        mgmultimultiname2 = None
-                        mgmultimultiname3 = None
-                        mgmultimultiname4 = None
-                        mgmultimultinetname = None
-                        mgmultimultinetname2 = None
-                        mgmultimultinetname3 = None
-                        mgmultimultinetname4 = None
-                        for entry in playerListMM:
-                                count += 1
-                                if count == 1:
-                                        mgmultimultiname = entry[1]
-                                        mgmultimultinetname = entry[3]
-                                        mgmmcheck = True
-                                if count == 2:
-                                        mgmultimultiname2 = entry[1]
-                                        mgmultimultinetname2 = entry[3]
-                                if count == 3:
-                                        mgmultimultiname3 = entry[1]
-                                        mgmultimultinetname3 = entry[3]
-                                if count == 4:
-                                        mgmultimultiname4 = entry[1]
-                                        mgmultimultinetname4 = entry[3]
-                        if mgmmcheck is False:
-                                irc.reply("No Players Logged in on MultiGamePlayBotMultiMulti", private=True)
-                        if mgmmcheck is True:
-                                irc.reply("MultiGame PlayBot MultiMulti", private=True)
-                                irc.reply(" ", private=True)
-                                irc.reply("Player Character 1 - {0}.  Network {1}    Player Character 2 - {2}.  Network {3}".format(mgmultimultiname, mgmultimultinetname, mgmultimultiname2, mgmultimultinetname2), private=True)
-                                irc.reply("Player Character 3 - {0}.  Network {1}    Player Character 4 - {2}.  Network {3}".format(mgmultimultiname3, mgmultimultinetname3, mgmultimultiname4, mgmultimultinetname4), private=True)
 
             mgplayerslist = wrap(mgplayerslist, [("checkCapability", "admin")])
-
-    def multimultiread(self, irc):
-        try:
-                f = open(filename5,"rb")
-                playerListMM = pickle.load(f)
-                f.close()
-        except:
-                playerListMM = []
-        return playerListMM
 
     def multiread(self, irc):
         try:
@@ -1462,10 +1327,9 @@ class MultiGamePlayBot(callbacks.Plugin):
     def singlewrite(self, irc):
         global name
         global netname
-        global gameid
 
         playerListS = []
-        playerListS.append( ( "name", name, "netname", netname, "gameid", gameid ) )
+        playerListS.append( ( "name", name, "netname", netname ) )
         f = open(filename3,"wb")
         pickle.dump(playerListS,f)
         f.close()

@@ -20,12 +20,11 @@ Multi - Up to 5 players.
 
 MultiGamePlayBot and MultiGamePlayBotMulti are PlayBots for IdleRPG games on
 
-Abandoned-Irc #zw-idlerpg, Irc-Nerds #idlerpg and TwistedNet #idlerpg.
+Abandoned-IRC #zw-idlerpg, Hell-IRC #idlerpg, Irc-Nerds #idlerpg, IrcNow #idlerpg, and TwistedNet #idlerpg.
  
 The different version are:  
 Single - Single player.  
 Multi - Up to 4 players on 1 game.
-MultiMulti - up to 4 players over multiple games.
 
 QuakenetPlayBot and QuakeNetPlayBotMulti are PlayBots for IdleRPG game on QuakeNet #idlerpg. 
 

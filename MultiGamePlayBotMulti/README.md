@@ -1,3 +1,3 @@
 PlayBot for 
-Abandoned #zw-idlerpg, Irc-Nerds #idlerpg and TwistedNet #idlerpg  
+Abandoned-IRC #zw-idlerpg, Hell-IRC #idlerpg, Irc-Nerds #idlerpg, IrcNow #idlerpg, and TwistedNet #idlerpg 
 
