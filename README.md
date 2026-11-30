@@ -24,7 +24,7 @@ Abandoned-IRC #zw-idlerpg, Hell-IRC #idlerpg, Irc-Nerds #idlerpg, IrcNow #idlerp
  
 The different version are:  
 Single - Single player.  
-Multi - Up to 4 players on 1 game.
+Multi - Up to 4 players.
 
 QuakenetPlayBot and QuakeNetPlayBotMulti are PlayBots for IdleRPG game on QuakeNet #idlerpg. 
 
