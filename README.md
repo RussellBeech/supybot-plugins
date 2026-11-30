@@ -14,7 +14,7 @@ Do not use this plugin on a Limnoria bot you use for other things as it will cha
 PlayBotSingle and PlayBotMulti are PlayBots for the IRC game MultiRPG https://multirpg.net/  
 
 The different version are:  
-Single - Single player.  
+Single - 1 player.  
 Multi - Up to 5 players.  
 
 
@@ -23,11 +23,11 @@ MultiGamePlayBot and MultiGamePlayBotMulti are PlayBots for IdleRPG games on
 Abandoned-IRC #zw-idlerpg, Hell-IRC #idlerpg, Irc-Nerds #idlerpg, IrcNow #idlerpg, and TwistedNet #idlerpg.
  
 The different version are:  
-Single - Single player.  
+Single - 1 player.  
 Multi - Up to 4 players.
 
 QuakenetPlayBot and QuakeNetPlayBotMulti are PlayBots for IdleRPG game on QuakeNet #idlerpg. 
 
 The different version are:  
-Single - Single player.  
+Single - 1 player.  
 Multi - Up to 4 players.
